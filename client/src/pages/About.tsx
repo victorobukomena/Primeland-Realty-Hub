@@ -10,6 +10,11 @@ import {
   Award,
   Clock,
 } from "lucide-react";
+import team1 from "@/assets/images/team-1.jpg";
+import team2 from "@/assets/images/team-2.jpg";
+import team3 from "@/assets/images/team-3.jpg";
+import team4 from "@/assets/images/team-4.jpg";
+import team5 from "@/assets/images/team-5.jpg";
 
 const values = [
   {
@@ -44,28 +49,35 @@ const team = [
     role: "Founder & Managing Director",
     description:
       "Emeka has over 18 years of experience in Nigerian real estate. He holds a BSc in Estate Management from the University of Lagos and is a registered member of NIESV.",
-    initials: "EN",
+    image: team1,
   },
   {
     name: "Funmi Adeyemi",
     role: "Head of Residential Sales",
     description:
       "Funmi leads the residential sales team with over 10 years of experience helping families find their dream homes across Lagos.",
-    initials: "FA",
+    image: team2,
   },
   {
     name: "Kelechi Okafor",
     role: "Head of Commercial Properties",
     description:
       "Kelechi specialises in commercial real estate, having brokered deals worth over \u20A62 billion across Lagos and Abuja.",
-    initials: "KO",
+    image: team3,
   },
   {
     name: "Zainab Abdullahi",
     role: "Legal & Documentation Officer",
     description:
       "Zainab ensures every transaction is legally sound. She handles title verification, C of O processing, and all legal documentation.",
-    initials: "ZA",
+    image: team4,
+  },
+  {
+    name: "Amara Eze",
+    role: "Client Relations Manager",
+    description:
+      "Amara oversees client relationships and ensures every buyer and seller receives personalised attention from enquiry to completion.",
+    image: team5,
   },
 ];
 
@@ -207,21 +219,25 @@ export default function About() {
               The People Behind Primeland
             </h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {team.map((member) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8">
+            {team.map((member, index) => (
               <Card
                 key={member.name}
-                data-testid={`card-team-${member.initials.toLowerCase()}`}
-                className="p-8 bg-white border border-[#1A3C5E]/5 text-center hover-elevate transition-all duration-300"
+                data-testid={`card-team-${index + 1}`}
+                className="overflow-hidden bg-white border border-[#1A3C5E]/5 text-center hover-elevate transition-all duration-300"
               >
-                <div className="w-20 h-20 rounded-full bg-[#1A3C5E] flex items-center justify-center mx-auto mb-6">
-                  <span className="text-[#C9A84C] font-bold text-xl font-serif">
-                    {member.initials}
-                  </span>
+                <div className="aspect-[3/4] overflow-hidden">
+                  <img
+                    src={member.image}
+                    alt={member.name}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
-                <h3 className="text-lg font-bold text-[#1A3C5E] mb-1">{member.name}</h3>
-                <p className="text-[#C9A84C] text-sm font-medium mb-4">{member.role}</p>
-                <p className="text-[#1A3C5E]/60 text-sm leading-relaxed">{member.description}</p>
+                <div className="p-6">
+                  <h3 className="text-lg font-bold text-[#1A3C5E] mb-1">{member.name}</h3>
+                  <p className="text-[#C9A84C] text-sm font-medium mb-3">{member.role}</p>
+                  <p className="text-[#1A3C5E]/60 text-sm leading-relaxed">{member.description}</p>
+                </div>
               </Card>
             ))}
           </div>
