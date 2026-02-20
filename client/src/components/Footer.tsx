@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import { MapPin, Phone, Mail } from "lucide-react";
 import { SiInstagram, SiX, SiLinkedin, SiFacebook } from "react-icons/si";
+import logoSrc from "@assets/Primeland_realty_logo_1771613296480.png";
 
 const quickLinks = [
   { label: "Home", href: "/" },
@@ -32,19 +33,13 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           <div className="space-y-6">
-            <div className="flex items-center gap-2">
-              <div className="w-10 h-10 rounded-md bg-[#C9A84C] flex items-center justify-center">
-                <span className="text-white font-bold text-lg font-serif">P</span>
-              </div>
-              <div className="flex flex-col">
-                <span className="text-white font-bold text-lg tracking-tight leading-tight">
-                  Primeland
-                </span>
-                <span className="text-[#C9A84C] text-xs tracking-widest uppercase leading-tight">
-                  Realty
-                </span>
-              </div>
-            </div>
+            <Link href="/">
+              <img
+                src={logoSrc}
+                alt="Primeland Realty"
+                className="h-14 w-auto cursor-pointer brightness-0 invert"
+              />
+            </Link>
             <p className="text-white/60 text-sm leading-relaxed">
               Your Trusted Partner in Premium Nigerian Real Estate. We connect you with verified, high-value properties across Lagos and beyond.
             </p>

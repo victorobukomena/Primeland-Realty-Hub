@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import logoSrc from "@assets/Primeland_realty_logo_1771613296480.png";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -38,19 +39,11 @@ export default function Navigation() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
           <Link href="/" data-testid="link-home-logo">
-            <div className="flex items-center gap-2 cursor-pointer">
-              <div className="w-8 h-8 md:w-10 md:h-10 rounded-md bg-[#C9A84C] flex items-center justify-center">
-                <span className="text-white font-bold text-sm md:text-lg font-serif">P</span>
-              </div>
-              <div className="flex flex-col">
-                <span className="text-white font-bold text-base md:text-lg tracking-tight leading-tight">
-                  Primeland
-                </span>
-                <span className="text-[#C9A84C] text-[10px] md:text-xs tracking-widest uppercase leading-tight">
-                  Realty
-                </span>
-              </div>
-            </div>
+            <img
+              src={logoSrc}
+              alt="Primeland Realty"
+              className="h-12 md:h-14 w-auto cursor-pointer brightness-0 invert"
+            />
           </Link>
 
           <div className="hidden lg:flex items-center gap-1">
